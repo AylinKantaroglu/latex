@@ -1,0 +1,205 @@
+% --- Dokumentklasse ---
+\documentclass[
+    a4paper,
+    12pt
+]{report}
+
+% --- Kodierung & Sprache ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{lmodern}
+
+% --- Seitenlayout & Schrift ---
+\usepackage[left=3cm,right=3cm,top=2.5cm,bottom=2.5cm,includeheadfoot]{geometry}
+\usepackage{helvet}              % Sans-serif Schrift (Arial-ähnlich)
+\renewcommand{\familydefault}{\sfdefault} % Helvetica als Standardschrift
+
+% --- Typografie & Formatierung ---
+\usepackage{parskip}             % Abstand zwischen Absätzen
+\usepackage{setspace}            % Zeilenabstand
+\usepackage{ragged2e}            % Besserer Blocksatz
+\usepackage{microtype}           % Typografische Optimierungen
+
+% --- Mathe ---
+\usepackage{amsmath, amssymb}
+
+% --- Tabellen & Farben ---
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[table]{xcolor}
+
+% --- Grafiken ---
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+
+% --- Kopf-/Fußzeilen ---
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+% --- Aufzählungen & Listen ---
+\usepackage{enumitem}
+
+% --- Literaturverzeichnis ---
+% -> Nur **ein** Literaturpaket aktiv!
+% \usepackage[square, numbers]{natbib} % auskommentiert
+\usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
+\addbibresource{literatur/literatur.bib}
+
+% --- Quellcode ---
+\usepackage{listings}
+
+% --- Verlinkungen ---
+\usepackage[hidelinks]{hyperref}
+
+% --- Verzeichnisse ---
+\usepackage{tocbibind}           % Inhalts-, Abbildungs-, Tabellenverzeichnis in Inhaltsverzeichnis
+\usepackage{tocloft}             % Punkte in Inhaltsverzeichnis
+\usepackage{titlesec}            % Formatierung von Kapiteln
+\usepackage{acronym}             % Abkürzungsverzeichnis
+
+% --- Farben definieren ---
+\definecolor{lightgray}{rgb}{0.95, 0.95, 0.95}
+
+
+% Kopfzeile und Seitenzahl
+\pagestyle{fancy}
+\fancyhf{}
+
+% Kopfzeile
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\ \ #1}{}}
+\fancyhead[L]{\leftmark} % Setzt nur Nummer und Titel in die linke Kopfzeile
+\rhead{\thepage}
+
+
+% Kapitelüberschriften formatieren 
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+\titleformat{\chapter}[block]{\normalfont\huge\bfseries}{\thechapter}{1em}{}
+
+% Punkte im Inhaltsverzeichnis aktivieren 
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}} 
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}} 
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+
+
+\begin{document}
+\justifying % Erzwingt Blocksatz für den Text
+
+% Einstellungen
+\setlength{\parindent}{0pt}
+\setstretch{1.5}             % 1,5-zeiliges Layout (für Bachelorarbeiten üblich)
+
+% Titelseite
+\begin{titlepage}
+    \centering
+    \vspace{1cm}
+    \Large Hochschule Bochum\\
+    \Large Fachbereich der Elektrotechnik und Informatik\\
+    \Large Studiengang Informatik
+    
+    \begin{figure}[h] 
+        \centering 
+        \hspace{0.15\textwidth} 
+        \begin{minipage}{0.4\textwidth} 
+            \centering 
+            \includegraphics[width=\textwidth]{abbildung/hsbochum.png} 
+            \label{fig:hsbochum} 
+        \end{minipage}  
+    \end{figure}
+    \vspace{-1.5cm} % Reduziere den Abstand hier
+    \Large\textbf{Bachelorarbeit}\\
+    \vspace{0.2cm}
+    \normalsize zur Erlangung des akademischen Grades\\
+    \normalsize Bachelor of Science (B.Sc.)\\
+    \vspace{0.5cm}
+    \rule{\textwidth}{0.4mm}\\
+    \vspace{0.25cm}
+    {\Huge \textbf{}}
+    \vspace{0.25cm}
+    \rule{\textwidth}{0.4mm}\\
+    \vspace{1.3cm}
+
+    \begin{flushleft}
+    \begin{tabular}{ll}
+        \textbf{Vorgelegt von:} &  \\ 
+        \text{Matr. Nr.:} &  \\
+        \text{E-Mail:} & \\
+        \\
+        \text{Erstgutachter/in:} &  \\ 
+        \text{Zweitgutachter/in:} &  \\ 
+        \\
+        \textbf{Abgabetermin:} & \textbf{} \\ 
+    \end{tabular}
+    \end{flushleft}
+    
+    
+\end{titlepage}
+
+\pagestyle{empty}
+\chapter*{Abstract}
+\thispagestyle{empty}
+
+\newpage
+
+% Inhaltsverzeichnis (ohne im Inhaltsverzeichnis aufgelistet zu sein) 
+\renewcommand{\contentsname}{Inhaltsverzeichnis} 
+\markboth{Inhaltsverzeichnis}{}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{-1}} % Inhaltsverzeichnis vorübergehend ausschließen 
+\tableofcontents 
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}} % Inhaltsverzeichnis wieder einschließen 
+\newpage
+
+\pagestyle{fancy} % Seitenzahlen für den Rest des Dokuments aktivieren
+
+% Abkürzungen einbinden 
+\input{abkuerzung/abkuer.tex} 
+\addcontentsline{toc}{chapter}{Abkürzungsverzeichnis}
+\markboth{Abkürzungsverzeichnis}{}
+\thispagestyle{fancy}
+\newpage
+
+
+% Kapitel
+\chapter{Einleitung}
+
+
+
+% Literaturverzeichnis
+\printbibliography
+\input{literatur/lit.tex}
+\markboth{Literatur}{}
+\newpage
+
+% Abbildungsverzeichnis 
+\input{abbildung/abb.tex}
+\markboth{Abbildungsverzeichnis}{}
+\newpage
+
+
+\pagestyle{empty}
+\chapter*{Eidesstatliche Erklärung}
+\markboth{Eidesstatliche Erklärung}{}
+\vspace{1cm}
+
+Ich versichere, dass ich die Arbeit selbständig verfasst und keine anderen als die angegebenen
+Quellen und Hilfsmittel benutzt sowie Zitate kenntlich gemacht habe.\\
+
+Die Regelungen der geltenden Prüfungsordnung zu Versäumnis, Rücktritt, Täuschung und
+Ordnungsverstoß habe ich zur Kenntnis genommen.\\
+
+Diese Arbeit hat in gleicher oder ähnlicher Form keiner Prüfungsbehörde vorgelegen. 
+
+\vspace{1.5cm}
+Bochum, den 10.03.2025   \\
+\vspace{1.5cm} 
+
+\begin{flushright}
+    \begin{tabular}{c}
+        \hspace{7cm} \\
+        \dotfill \\
+        Unterschrift
+    \end{tabular}
+\end{flushright}
+
+\end{document}

@@ -1,0 +1,8 @@
+\babel@toc {ngerman}{}\relax 
+\setcounter {tocdepth}{-1}
+\contentsline {chapter}{Inhaltsverzeichnis}{2}{section*.3}%
+\setcounter {tocdepth}{2}
+\contentsline {chapter}{Abkürzungsverzeichnis}{3}{chapter*.4}%
+\contentsline {chapter}{\numberline {1}Einleitung}{4}{chapter.1}%
+\contentsline {chapter}{Literatur}{4}{chapter.1}%
+\contentsline {chapter}{Abbildungsverzeichnis}{5}{section*.5}%
